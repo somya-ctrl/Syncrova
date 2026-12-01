@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   MessageCircle,
@@ -6,60 +7,72 @@ import {
   Hash,
   ArrowRight,
   MessageSquare,
-  RefreshCcw,
   Users,
-  Trash2,
   Send,
   Image as ImageIcon,
-  Mic
+  Mic,
+  Sparkles,
+  Check,
 } from "lucide-react";
 
 const FeatureMockup1 = () => {
   return (
-    <div className="relative mx-auto w-full max-w-sm rounded-[24px] border border-[#ddd6ef] bg-white shadow-[0_20px_60px_rgba(55,35,110,0.12)] overflow-hidden">
+    <div className="relative mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#0b0b0f]/95 shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden backdrop-blur-xl">
+      {/* Subtle top highlight */}
+      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
       {/* Header */}
-      <div className="flex h-16 items-center justify-between border-b border-[#eeeaf7] bg-white px-6">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100 text-[#6d3df5]">
-            <Hash size={16} />
+      <div className="flex h-14 items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-5">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.06] border border-white/10 text-orange-400">
+            <Hash size={14} />
           </div>
-          <span className="text-sm font-bold text-[#6d3df5]">project-launch</span>
+          <span className="text-sm font-medium text-white tracking-tight">
+            project-launch
+          </span>
         </div>
-        <div className="flex items-center gap-3 text-gray-400">
+        <div className="flex items-center gap-2 text-neutral-400 text-xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           <Users size={14} />
+          <span>12</span>
         </div>
       </div>
 
-      <div className="p-6 bg-[#fcfbfe] flex flex-col items-center">
-        <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-[#6d3df5] mb-4">
-          <FileText size={24} />
+      <div className="p-6 flex flex-col items-center">
+        <div className="w-11 h-11 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-orange-400 mb-4 shadow-inner">
+          <FileText size={20} />
         </div>
-        <h3 className="text-sm font-bold mb-6 text-[#15131d] text-center">Project Launch Workflow</h3>
+        <h3 className="text-sm font-medium mb-6 text-white text-center tracking-tight">
+          Project Launch Workflow
+        </h3>
 
-        <div className="w-full space-y-3 mb-10">
-          <button className="w-full flex items-center justify-between bg-white border border-[#eeeaf7] rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm hover:border-purple-200 transition-colors">
-            Design Updates <ArrowRight size={16} className="text-gray-400" />
-          </button>
-          <button className="w-full flex items-center justify-between bg-[#6d3df5] border border-[#6d3df5] rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#582fe0] transition-colors">
-            Marketing Assets <ArrowRight size={16} className="text-white/70" />
-          </button>
-          <button className="w-full flex items-center justify-between bg-white border border-[#eeeaf7] rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm hover:border-purple-200 transition-colors">
-            Development Status <ArrowRight size={16} className="text-gray-400" />
-          </button>
+        <div className="w-full space-y-2.5 mb-8">
+          <div className="w-full flex items-center justify-between bg-white/[0.03] border border-white/[0.07] hover:border-white/20 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-neutral-300 transition-colors">
+            <span>Design Updates</span>
+            <ArrowRight size={15} className="text-neutral-500" />
+          </div>
+          <div className="w-full flex items-center justify-between bg-white text-black rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-[0_0_25px_rgba(255,255,255,0.2)]">
+            <span>Marketing Assets</span>
+            <ArrowRight size={15} className="text-black/70" />
+          </div>
+          <div className="w-full flex items-center justify-between bg-white/[0.03] border border-white/[0.07] hover:border-white/20 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-neutral-300 transition-colors">
+            <span>Development Status</span>
+            <ArrowRight size={15} className="text-neutral-500" />
+          </div>
         </div>
 
-        <div className="w-full border-t border-[#eeeaf7] pt-4">
-          <div className="flex items-center gap-3 rounded-xl border border-[#e9e4f2] bg-white p-2 pr-2 pl-3">
-            <MessageSquare size={14} className="text-gray-400" />
-            <input 
-              type="text" 
-              placeholder="Message #project-launch" 
-              className="flex-1 bg-transparent text-xs text-gray-700 outline-none placeholder:text-gray-400"
+        <div className="w-full border-t border-white/[0.07] pt-4">
+          <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-1.5 pl-3">
+            <MessageSquare size={14} className="text-neutral-500 shrink-0" />
+            <input
+              type="text"
+              placeholder="Message #project-launch"
+              className="flex-1 bg-transparent text-xs text-neutral-200 outline-none placeholder:text-neutral-500"
               readOnly
             />
-            <button className="flex items-center gap-1 rounded-lg bg-[#a586ff] px-3 py-1.5 text-[10px] font-bold text-white">
-              SEND <Send size={10} />
-            </button>
+            <span className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[10px] font-semibold text-black">
+              Send <Send size={10} />
+            </span>
           </div>
         </div>
       </div>
@@ -69,258 +82,325 @@ const FeatureMockup1 = () => {
 
 const FeatureMockup2 = () => {
   return (
-    <div className="relative mx-auto w-full max-w-sm rounded-[24px] border border-[#ddd6ef] bg-white shadow-[0_20px_60px_rgba(55,35,110,0.12)] overflow-hidden">
+    <div className="relative mx-auto w-full max-w-md rounded-3xl border border-white/10 bg-[#0b0b0f]/95 shadow-[0_25px_80px_rgba(0,0,0,0.85)] overflow-hidden backdrop-blur-xl">
+      {/* Subtle top highlight */}
+      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
       {/* Header */}
-      <div className="flex h-16 items-center justify-between border-b border-[#eeeaf7] bg-white px-6">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100 text-[#6d3df5]">
-            <Hash size={16} />
+      <div className="flex h-14 items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-5">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.06] border border-white/10 text-orange-400">
+            <Hash size={14} />
           </div>
-          <span className="text-sm font-bold text-[#6d3df5]">design-team</span>
+          <span className="text-sm font-medium text-white tracking-tight">
+            design-team
+          </span>
         </div>
-        <div className="flex items-center gap-3 text-gray-400">
-          <Users size={14} />
+        <div className="flex items-center gap-2 text-neutral-400 text-xs">
+          <span className="px-2 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-[10px] text-neutral-300">
+            Live Thread
+          </span>
         </div>
       </div>
 
-      <div className="p-6 bg-[#fcfbfe] h-[360px] flex flex-col gap-4 overflow-hidden">
-        {/* User Msg */}
-        <div className="flex flex-row-reverse gap-3">
-          <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-blue-200 to-indigo-300" />
-          <div className="rounded-2xl rounded-tr-sm bg-[#6d3df5] p-3 text-xs text-white shadow-sm leading-relaxed max-w-[80%]">
-            Has everyone reviewed the latest UI designs for the new dashboard?
+      <div className="p-6 min-h-[340px] flex flex-col justify-between gap-5">
+        <div className="space-y-5">
+          {/* User Msg */}
+          <div className="flex flex-row-reverse gap-3 items-start">
+            <div className="h-7 w-7 shrink-0 rounded-full bg-gradient-to-br from-orange-400 to-amber-600 flex items-center justify-center text-[10px] font-bold text-black">
+              AM
+            </div>
+            <div className="rounded-2xl rounded-tr-sm bg-white text-black px-4 py-3 text-xs font-medium shadow-[0_8px_25px_rgba(255,255,255,0.12)] leading-relaxed max-w-[80%]">
+              Has everyone reviewed the latest UI layouts for the new Syncrova workspace?
+            </div>
+          </div>
+
+          {/* Team Msg */}
+          <div className="flex gap-3 items-start">
+            <div className="h-7 w-7 shrink-0 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[10px] font-semibold text-white">
+              SC
+            </div>
+            <div className="rounded-2xl rounded-tl-sm border border-white/10 bg-white/[0.04] p-3.5 max-w-[85%]">
+              <div className="flex gap-2.5">
+                <div className="h-20 w-24 bg-gradient-to-br from-neutral-800 to-neutral-900 border border-white/10 rounded-xl flex items-center justify-center text-orange-400/80">
+                  <ImageIcon size={16} />
+                </div>
+                <div className="h-20 w-24 bg-gradient-to-br from-orange-500/20 to-neutral-900 border border-orange-400/20 rounded-xl flex items-center justify-center text-white/70">
+                  <ImageIcon size={16} />
+                </div>
+              </div>
+              <p className="text-[11px] text-neutral-400 mt-3 leading-relaxed">
+                Layouts look super clean. I added inline feedback on the voice channel cards and live thread states.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Team Msg */}
-        <div className="flex gap-3">
-          <div className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-pink-200 to-rose-300" />
-          <div className="rounded-2xl rounded-tl-sm border border-[#eeeaf7] bg-white p-3 shadow-sm max-w-[85%]">
-            <div className="flex gap-2">
-              {/* Image placeholders */}
-              <div className="h-20 w-24 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-lg flex flex-col items-center justify-center text-white/50">
-                <ImageIcon size={16} />
-              </div>
-              <div className="h-20 w-24 bg-gradient-to-br from-blue-400 to-cyan-600 rounded-lg flex flex-col items-center justify-center text-white/50">
-                <ImageIcon size={16} />
-              </div>
-            </div>
-            <p className="text-[10px] text-gray-500 mt-3 leading-relaxed">
-              Yes, the new layouts look great! I've left some specific comments on the main component structure.
-            </p>
-          </div>
+        {/* Typing indicator */}
+        <div className="flex items-center gap-2 text-[11px] text-neutral-500 pt-2 border-t border-white/[0.06]">
+          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+          <span>Sarah and 2 others are collaborating...</span>
         </div>
       </div>
     </div>
   );
 };
 
+const featureCards = [
+  {
+    icon: MessageCircle,
+    title: "Real-time Messaging",
+    description:
+      "Connect instantly with your team through low-latency direct messages and channels. Keep momentum without context switching.",
+  },
+  {
+    icon: FileText,
+    title: "File Sharing & Collab",
+    description:
+      "Share builds, screenshots, and documents directly inside your workspace with instant previews across every device.",
+  },
+  {
+    icon: Hash,
+    title: "Organized Channels",
+    description:
+      "Keep conversations focused with dedicated servers and channels tailored to each product, sprint, or community.",
+  },
+  {
+    icon: Mic,
+    title: "Voice & Video Calls",
+    description:
+      "Drop into crystal-clear WebRTC voice rooms and video syncs in one click—built for rapid pairing and team standups.",
+  },
+];
+
 const Features = () => {
   return (
-    <>
-      {/* SECTION 1: Services */}
-      <section className="py-24 bg-[#fbfaff]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+    <div className="relative bg-[#060608] text-white overflow-hidden">
+      {/* Subtle dashed section divider matching Hero top border */}
+      <div className="w-full h-[1px] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.12),rgba(255,255,255,0.12)_4px,transparent_4px,transparent_10px)]" />
+
+      {/* SECTION 1: Platform Features */}
+      <section id="programs" className="relative py-24 sm:py-32">
+        {/* Ambient radial glow */}
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-white/[0.02] rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center"
           >
-            <p className="text-sm font-bold text-[#a586ff] mb-4 tracking-wide uppercase">Syncrova Platform Features</p>
-            <h2 className="text-[32px] md:text-[40px] font-extrabold mb-16 text-[#15131d] leading-tight tracking-tight">
-              Everything Your Team Needs:<br />Syncrova at Your Service
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-300 mb-6 backdrop-blur-md">
+              <Sparkles size={13} className="text-orange-400" />
+              <span>Syncrova Platform Capabilities</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-white leading-[1.12] max-w-3xl">
+              Everything Your Team Needs,
+              <span className="block font-medium text-neutral-300 mt-1">
+                Built for Speed and Flow
+              </span>
             </h2>
+            <p className="mt-5 max-w-xl text-sm sm:text-base text-neutral-400 leading-relaxed">
+              A focused communication stack combining structured servers, real-time messaging, and instant voice channels.
+            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
-            {/* Card 1 */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="group bg-white hover:bg-[#6d3df5] border border-[#eeeaf7] hover:border-[#6d3df5] p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 text-left relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-10 translate-x-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-[#f1edfa] group-hover:bg-white/20 rounded-full flex items-center justify-center text-[#6d3df5] group-hover:text-white mb-8 transition-colors duration-300">
-                  <MessageCircle size={24} />
-                </div>
-                <h3 className="font-extrabold text-lg mb-4 text-[#15131d] group-hover:text-white transition-colors duration-300">Real-time Messaging</h3>
-                <p className="text-[#69657a] group-hover:text-white/90 text-sm leading-relaxed mb-8 transition-colors duration-300">
-                  Connect instantly with your team through fast and reliable direct messages. Keep the conversation flowing without any delays.
-                </p>
-                <a href="#" className="text-sm font-bold text-[#6d3df5] group-hover:text-white inline-flex items-center transition-colors duration-300">
-                  Read More <ArrowRight size={16} className="ml-1" />
-                </a>
-              </div>
-            </motion.div>
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
+            {featureCards.map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="group relative bg-white/[0.025] hover:bg-white/[0.045] border border-white/[0.08] hover:border-white/20 p-7 rounded-2xl transition-all duration-300 text-left overflow-hidden backdrop-blur-sm flex flex-col justify-between"
+                >
+                  <div className="absolute -top-12 -right-12 w-32 h-32 bg-orange-500/[0.06] rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-            {/* Card 2 */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="group bg-white hover:bg-[#6d3df5] border border-[#eeeaf7] hover:border-[#6d3df5] p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 text-left relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-10 translate-x-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-[#f1edfa] group-hover:bg-white/20 rounded-full flex items-center justify-center text-[#6d3df5] group-hover:text-white mb-8 transition-colors duration-300">
-                  <FileText size={24} />
-                </div>
-                <h3 className="font-extrabold text-lg mb-4 text-[#15131d] group-hover:text-white transition-colors duration-300">File Sharing & Collab</h3>
-                <p className="text-[#69657a] group-hover:text-white/90 text-sm leading-relaxed mb-8 transition-colors duration-300">
-                  Share documents, images, and files directly within your workspace for seamless collaboration on any project.
-                </p>
-                <a href="#" className="text-sm font-bold text-[#6d3df5] group-hover:text-white inline-flex items-center transition-colors duration-300">
-                  Read More <ArrowRight size={16} className="ml-1" />
-                </a>
-              </div>
-            </motion.div>
+                  <div className="relative z-10">
+                    <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white group-hover:text-orange-400 group-hover:border-orange-400/30 mb-7 transition-colors duration-300">
+                      <Icon size={20} />
+                    </div>
+                    <h3 className="font-semibold text-lg mb-3 text-white tracking-tight">
+                      {card.title}
+                    </h3>
+                    <p className="text-neutral-400 text-sm leading-relaxed mb-7">
+                      {card.description}
+                    </p>
+                  </div>
 
-            {/* Card 3 */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="group bg-white hover:bg-[#6d3df5] border border-[#eeeaf7] hover:border-[#6d3df5] p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 text-left relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-10 translate-x-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-[#f1edfa] group-hover:bg-white/20 rounded-full flex items-center justify-center text-[#6d3df5] group-hover:text-white mb-8 transition-colors duration-300">
-                  <Hash size={24} />
-                </div>
-                <h3 className="font-extrabold text-lg mb-4 text-[#15131d] group-hover:text-white transition-colors duration-300">Organized Channels</h3>
-                <p className="text-[#69657a] group-hover:text-white/90 text-sm leading-relaxed mb-8 transition-colors duration-300">
-                  Keep conversations focused and organized by creating dedicated channels for specific projects or topics.
-                </p>
-                <a href="#" className="text-sm font-bold text-[#6d3df5] group-hover:text-white inline-flex items-center transition-colors duration-300">
-                  Read More <ArrowRight size={16} className="ml-1" />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Card 4 (Voice Chat) */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="group bg-white hover:bg-[#6d3df5] border border-[#eeeaf7] hover:border-[#6d3df5] p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 text-left relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-10 translate-x-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="relative z-10">
-                <div className="w-14 h-14 bg-[#f1edfa] group-hover:bg-white/20 rounded-full flex items-center justify-center text-[#6d3df5] group-hover:text-white mb-8 transition-colors duration-300">
-                  <Mic size={24} />
-                </div>
-                <h3 className="font-extrabold text-lg mb-4 text-[#15131d] group-hover:text-white transition-colors duration-300">Voice & Video Calls</h3>
-                <p className="text-[#69657a] group-hover:text-white/90 text-sm leading-relaxed mb-8 transition-colors duration-300">
-                  Jump into high-quality voice and video calls with a single click. Perfect for quick syncs or deep-dive team meetings.
-                </p>
-                <a href="#" className="text-sm font-bold text-[#6d3df5] group-hover:text-white inline-flex items-center transition-colors duration-300">
-                  Read More <ArrowRight size={16} className="ml-1" />
-                </a>
-              </div>
-            </motion.div>
+                  <Link
+                    to="/signup"
+                    className="relative z-10 text-xs font-medium text-neutral-300 group-hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Explore feature</span>
+                    <ArrowRight
+                      size={14}
+                      className="transition-transform duration-200 group-hover:translate-x-1 text-orange-400"
+                    />
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-14"
           >
-            <button className="bg-[#a586ff] hover:bg-[#9371f8] text-white px-8 py-3.5 rounded-lg font-bold text-sm shadow-[0_8px_20px_rgba(165,134,255,0.3)] transition-all">
-              Get Started for Free
-            </button>
+            <Link
+              to="/signup"
+              className="group inline-flex items-center gap-2.5 bg-white text-black hover:bg-neutral-200 px-7 py-3.5 rounded-xl font-semibold text-sm tracking-tight shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+            >
+              <span>Get Started for Free</span>
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* SECTION 2: Chat Smarter */}
-      <section className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      </div>
+
+      {/* SECTION 2: Unified Team Chat */}
+      <section id="community" className="relative py-24 sm:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             {/* Mockup Left */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="relative"
             >
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-purple-50 rounded-full blur-[80px] -z-10" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-orange-500/[0.04] rounded-full blur-[90px] pointer-events-none" />
               <FeatureMockup1 />
             </motion.div>
 
             {/* Text Right */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="text-sm font-bold text-[#a586ff] mb-4">Work Faster With Syncrova</p>
-              <h2 className="text-[32px] sm:text-[40px] font-extrabold mb-6 text-[#15131d] leading-[1.15] tracking-tight">
-                Communicate Smarter, Not Harder:<br />Unified Team Chat
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-300 mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
+                <span>Work Faster With Syncrova</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-[42px] font-normal mb-6 text-white leading-[1.14] tracking-[-0.03em]">
+                Communicate Smarter, Not Harder:
+                <span className="block font-medium text-neutral-300 mt-1">
+                  Unified Team Chat
+                </span>
               </h2>
-              <p className="text-[#69657a] mb-6 text-base sm:text-lg leading-relaxed">
-                Say goodbye to scattered emails and hello to instant, organized communication. Syncrova brings your team together in one unified workspace, offering real-time assistance and streamlining collaboration.
+
+              <p className="text-neutral-400 mb-5 text-base leading-relaxed">
+                Say goodbye to scattered threads and hello to instant, organized communication. Syncrova brings your servers, channels, and teammates together in one focused workspace.
               </p>
-              <p className="text-[#69657a] mb-10 text-base sm:text-lg leading-relaxed">
-                Step into a new era of collaboration. Seamlessly integrated into your daily workflow, our platform offers intuitive messaging, rich media sharing, and instant search across all your channels.
+              <p className="text-neutral-400 mb-9 text-base leading-relaxed">
+                Seamlessly integrated into your daily build cycle, Syncrova combines structured channel hierarchies, rich file sharing, and real-time presence.
               </p>
-              <button className="bg-[#a586ff] hover:bg-[#9371f8] text-white px-8 py-3.5 rounded-lg font-bold text-sm shadow-[0_8px_20px_rgba(165,134,255,0.3)] transition-all">
-                Create Your Workspace
-              </button>
+
+              <Link
+                to="/signup"
+                className="group inline-flex items-center gap-2.5 bg-white text-black hover:bg-neutral-200 px-7 py-3.5 rounded-xl font-semibold text-sm tracking-tight shadow-[0_0_28px_rgba(255,255,255,0.2)] transition-all duration-200"
+              >
+                <span>Create Your Workspace</span>
+                <ArrowRight
+                  size={15}
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </Link>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: Elevate Experiences */}
-      <section className="py-24 bg-[#fbfaff]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      </div>
+
+      {/* SECTION 3: Organized Conversations */}
+      <section id="resources" className="relative py-24 sm:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             {/* Text Left */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="order-2 lg:order-1"
             >
-              <p className="text-sm font-bold text-[#a586ff] mb-4">Collaborate Securely</p>
-              <h2 className="text-[32px] sm:text-[40px] font-extrabold mb-6 text-[#15131d] leading-[1.15] tracking-tight">
-                Elevate Team Productivity<br />with Organized Conversations
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-300 mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>Collaborate Securely</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-[42px] font-normal mb-6 text-white leading-[1.14] tracking-[-0.03em]">
+                Elevate Team Productivity
+                <span className="block font-medium text-neutral-300 mt-1">
+                  with Organized Conversations
+                </span>
               </h2>
-              <p className="text-[#69657a] mb-6 text-base sm:text-lg leading-relaxed">
-                Keep everyone on the same page with threaded conversations and mentions. Ensure important updates are never missed in the noise, and align your departments effortlessly.
+
+              <p className="text-neutral-400 mb-5 text-base leading-relaxed">
+                Keep everyone aligned with dedicated channels, live voice syncs, and clear status indicators so key decisions never get buried in noise.
               </p>
-              <p className="text-[#69657a] mb-10 text-base sm:text-lg leading-relaxed">
-                Experience secure, reliable communication built for modern remote and hybrid teams. Your data remains protected while your team works efficiently across time zones and devices.
+              <p className="text-neutral-400 mb-8 text-base leading-relaxed">
+                Built for distributed builders and hybrid teams—experience reliable real-time messaging across time zones and devices.
               </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  "Instant Socket-powered delivery",
+                  "Dedicated text & voice servers",
+                  "Sub-50ms real-time presence",
+                  "Zero-clutter workspace focus",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2.5 text-sm text-neutral-300 bg-white/[0.02] border border-white/[0.06] rounded-xl px-3.5 py-2.5"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-white/[0.06] flex items-center justify-center text-orange-400 shrink-0">
+                      <Check size={12} />
+                    </span>
+                    <span className="text-xs sm:text-[13px]">{item}</span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             {/* Mockup Right */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="relative order-1 lg:order-2"
             >
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-purple-100/50 rounded-full blur-[80px] -z-10" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-white/[0.03] rounded-full blur-[90px] pointer-events-none" />
               <FeatureMockup2 />
             </motion.div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

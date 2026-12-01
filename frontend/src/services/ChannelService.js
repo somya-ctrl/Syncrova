@@ -24,3 +24,15 @@ export const createChannel = async ({ name, serverId, type = "text" }) => {
   }
   return data;
 };
+
+export const getChannelsInServer = async (serverId) => {
+  const response = await fetch(`${getApiUrl()}/channels/${serverId}/channels`, {
+    headers: authHeaders(),
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || data.error || "Failed to load channels");
+  }
+  return data;
+};

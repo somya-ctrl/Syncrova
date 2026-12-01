@@ -102,13 +102,8 @@ const initSocket = (server) => {
 
       const participants = voiceChannels.get(channelId);
 
-      // Add user
       participants.add(socket.userId);
-
-      // Store current voice channel on socket
       socket.voiceChannelId = channelId;
-
-      // Join Socket.IO voice room
       socket.join(`voice:${channelId}`);
 
       console.log(
